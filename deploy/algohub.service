@@ -1,0 +1,42 @@
+# AlgoHub — systemd production service unit (template)
+#
+# Copy to /etc/systemd/system/algohub.service, adjust paths/user, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now algohub
+#
+# start.sh boots the Node API (:3000) and auto-starts the Python engine (:8111).
+# Logs: journalctl -u algohub -f
+
+[Unit]
+Description=AlgoHub — self-hosted algo trading workspace (Node API + Python engine)
+Documentation=file:/opt/algohub/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=algohub
+Group=algohub
+WorkingDirectory=/opt/algohub
+ExecStart=/bin/bash ./start.sh
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=60
+
+# secrets & configuration live in /opt/algohub/.env — chmod 600, owner algohub
+EnvironmentFile=/opt/algohub/.env
+
+# required in production (server/index.js blocks LIVE mode without them):
+#   ALGOHUB_SECRET=<random ≥ 32 chars — key material for credential encryption>
+#   PUBLIC_URL=https://algohub.example.com
+#   NODE_ENV=production
+#   PORT=3000
+
+# hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

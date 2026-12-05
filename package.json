@@ -1,0 +1,13 @@
+{
+  "name": "algohub",
+  "version": "11.0.0",
+  "private": true,
+  "description": "AlgoHub \u2014 multi-broker algo trading platform (zero npm dependencies: node:http + node:sqlite + node:crypto, Python stdlib engine). v11: real-time broker WebSocket streaming (RFC 6455 client + 5 tick adapters + NDJSON push), portfolio capital allocator & cross-strategy net-delta guard with drawdown breaker, pre-market ops readiness & encrypted outbound notifier, native ES-module frontend.",
+  "scripts": {
+    "start": "node scripts/deploy-start.mjs",
+    "dev": "node scripts/deploy-start.mjs",
+    "build": "echo 'no build step \u2014 zero npm dependencies, static web assets served as-is'",
+    "postinstall": "echo 'AlgoHub has zero npm dependencies \u2014 nothing to install.'",
+    "test": "node --test tests/server.test.js"
+  }
+}
