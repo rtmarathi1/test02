@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoHub — Admin Console</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<style>
+  :root{ --ops: #f0a63c; --ops-dim: rgba(240,166,60,.14); }
+  .opsbadge{ display:inline-flex; align-items:center; gap:8px; background:var(--ops-dim); color:var(--ops);
+    border:1px solid rgba(240,166,60,.4); border-radius:8px; padding:4px 12px; font-size:12px; font-weight:700; letter-spacing:.08em; }
+  .opsnav a.active{ color:var(--ops); }
+  .opsmask{ position:fixed; inset:0; background:rgba(0,0,0,.82); display:flex; align-items:center; justify-content:center; z-index:60; }
+  .opsmask .card{ max-width:460px; width:92%; }
+  @media (max-width: 640px){ .grid.g2,.grid.g4,.grid.g5{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div id="opswrap">
+  <div id="opslogin" style="display:none"></div>
+  <div id="opsapp" style="display:none">
+    <div style="display:flex; gap:18px; align-items:center; padding:10px 18px; border-bottom:1px solid var(--line); flex-wrap:wrap">
+      <span class="opsbadge">ALGOHUB · ADMIN CONSOLE</span>
+      <nav class="opsnav flex wrap" style="gap:4px" id="opsnav"></nav>
+      <span style="margin-left:auto" class="flex wrap">
+        <span class="xs dim" id="opsme"></span>
+        <button class="btn xs" data-x="ops-logout">Log out</button>
+      </span>
+    </div>
+    <main style="padding:18px; max-width:1200px; margin:0 auto" id="opsmain"></main>
+  </div>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>

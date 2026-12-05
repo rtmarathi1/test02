@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoHub — Multi-Broker Algo Trading Platform</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="envband" class="envband" style="display:none"></div>
+<div id="root"></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="ovlroot"></div>
+<!-- Monochrome SVG icon set (ES module, attaches window.CHART_ICONS) -->
+<script type="module" src="/chart/icons.js"></script>
+<!-- Brokers view (page + Connect/OAuth/Certify modals) — must load BEFORE app.js,
+     which routes the brokers screen and conn-* click handlers through it.
+     v11: it consumes the shared state core through the window.AH / window.* bridge
+     installed by web/lib/state.js (imported transitively via app.js below). -->
+<script src="/views/brokers.js"></script>
+<!-- v11: native ES-module app — app.js is the orchestrator; screens live in web/views/*.js,
+     the shared store/API/WS core lives in web/lib/state.js. Zero build step. -->
+<script type="module" src="/app.js"></script>
+<!-- TradingView Lightweight Charts v5 — vendored locally (offline/CI safe); CDN fallback if the file is missing -->
+<script src="/vendor/lightweight-charts.standalone.production.js"
+        onerror="var s=document.createElement('script');s.src='https://unpkg.com/lightweight-charts@5.0.9/dist/lightweight-charts.standalone.production.js';document.head.appendChild(s);"></script>
+<script src="/chart/engine.js"></script>
+<script src="/chart/panes.js"></script>
+<script src="/chart/overlays.js"></script>
+<script src="/chart/drawings.js"></script>
+<script src="/chart/replay.js"></script>
+<script src="/chart/toolbar.js"></script>
+<script src="/chart.js"></script>
+</body>
+</html>
